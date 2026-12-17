@@ -3,7 +3,11 @@
 
 
 Projeto acadêmico de testes de API REST utilizando Postman, Newman e Newman HTML Extra.
-Aluno: Davi de Souza Santos Barbosa.
+
+\## Aluno(s)
+
+
+Davi de Souza Santos Barbosa.
 
 
 
