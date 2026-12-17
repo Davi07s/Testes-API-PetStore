@@ -1,0 +1,393 @@
+{
+  "info": {
+    "_postman_id": "a15cd1bc-a4b3-46db-88a3-de331426d35a",
+    "name": "TESTES PETSTORE",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57953962",
+    "_collection_link": "https://go.postman.co/collection/57953962-a15cd1bc-a4b3-46db-88a3-de331426d35a?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "CRUD PET",
+      "item": [
+        {
+          "name": "CT01 - Cadastrar Pet",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP deve ser 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"O pet deve possuir um ID válido\", function () {",
+                  "    let resposta = pm.response.json();",
+                  "",
+                  "    pm.expect(resposta.id).to.eql(987654321);",
+                  "});",
+                  "",
+                  "pm.test(\"O nome do pet deve ser Rex\", function () {",
+                  "    let resposta = pm.response.json();",
+                  "",
+                  "    pm.expect(resposta.name).to.eql(\"Rex\");",
+                  "});",
+                  "",
+                  "pm.test(\"O status deve ser available\", function () {",
+                  "    let resposta = pm.response.json();",
+                  "",
+                  "    pm.expect(resposta.status).to.eql(\"available\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 987654321,\r\n    \"category\": {\r\n        \"id\": 1,\r\n        \"name\": \"Cachorro\"\r\n    },\r\n    \"name\": \"Rex\",\r\n    \"photoUrls\": [\r\n        \"https://example.com/rex.jpg\"\r\n    ],\r\n    \"tags\": [\r\n        {\r\n            \"id\": 1,\r\n            \"name\": \"domestico\"\r\n        }\r\n    ],\r\n    \"status\": \"available\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://petstore.swagger.io/v2/pet",
+              "protocol": "https",
+              "host": [
+                "petstore",
+                "swagger",
+                "io"
+              ],
+              "path": [
+                "v2",
+                "pet"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CT02 - Consultar Pet",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP deve ser 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"O ID retornado deve ser o solicitado\", function () {",
+                  "    let resposta = pm.response.json();",
+                  "",
+                  "    pm.expect(resposta.id).to.eql(987654321);",
+                  "});",
+                  "",
+                  "pm.test(\"O animal consultado deve ser Rex\", function () {",
+                  "    let resposta = pm.response.json();",
+                  "",
+                  "    pm.expect(resposta.name).to.eql(\"Rex\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://petstore.swagger.io/v2/pet/987654321",
+              "protocol": "https",
+              "host": [
+                "petstore",
+                "swagger",
+                "io"
+              ],
+              "path": [
+                "v2",
+                "pet",
+                "987654321"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CT03 - Atualizar Pet",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP deve ser 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"O nome deve ter sido atualizado\", function () {",
+                  "    let resposta = pm.response.json();",
+                  "",
+                  "    pm.expect(resposta.name).to.eql(\"Rex Atualizado\");",
+                  "});",
+                  "",
+                  "pm.test(\"O status deve ser sold\", function () {",
+                  "    let resposta = pm.response.json();",
+                  "",
+                  "    pm.expect(resposta.status).to.eql(\"sold\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 987654321,\r\n    \"category\": {\r\n        \"id\": 1,\r\n        \"name\": \"Cachorro\"\r\n    },\r\n    \"name\": \"Rex Atualizado\",\r\n    \"photoUrls\": [\r\n        \"https://example.com/rex-atualizado.jpg\"\r\n    ],\r\n    \"tags\": [\r\n        {\r\n            \"id\": 1,\r\n            \"name\": \"domestico\"\r\n        }\r\n    ],\r\n    \"status\": \"sold\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://petstore.swagger.io/v2/pet",
+              "protocol": "https",
+              "host": [
+                "petstore",
+                "swagger",
+                "io"
+              ],
+              "path": [
+                "v2",
+                "pet"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CT04 - Excluir Pet",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP deve ser 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"A resposta deve confirmar a operação\", function () {",
+                  "    let resposta = pm.response.json();",
+                  "",
+                  "    pm.expect(resposta.message).to.eql(\"987654321\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "https://petstore.swagger.io/v2/pet/987654321",
+              "protocol": "https",
+              "host": [
+                "petstore",
+                "swagger",
+                "io"
+              ],
+              "path": [
+                "v2",
+                "pet",
+                "987654321"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CT08 - Cadastrar Múltiplos Pets",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"O segundo pet deve ser cadastrado\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"O ID deve corresponder ao segundo animal\", function () {",
+                  "    let resposta = pm.response.json();",
+                  "",
+                  "    pm.expect(resposta.id).to.eql(987654322);",
+                  "});",
+                  "",
+                  "pm.test(\"O nome deve ser Mimi\", function () {",
+                  "    let resposta = pm.response.json();",
+                  "",
+                  "    pm.expect(resposta.name).to.eql(\"Mimi\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 987654322,\r\n    \"category\": {\r\n        \"id\": 2,\r\n        \"name\": \"Gato\"\r\n    },\r\n    \"name\": \"Mimi\",\r\n    \"photoUrls\": [\r\n        \"https://example.com/mimi.jpg\"\r\n    ],\r\n    \"tags\": [],\r\n    \"status\": \"available\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://petstore.swagger.io/v2/pet",
+              "protocol": "https",
+              "host": [
+                "petstore",
+                "swagger",
+                "io"
+              ],
+              "path": [
+                "v2",
+                "pet"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TESTES NEGATIVOS E LIMITES",
+      "item": [
+        {
+          "name": "CT05 - Consultar Pet Inexistente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Deve retornar erro 404\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://petstore.swagger.io/v2/pet/999999999999",
+              "protocol": "https",
+              "host": [
+                "petstore",
+                "swagger",
+                "io"
+              ],
+              "path": [
+                "v2",
+                "pet",
+                "999999999999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CT06 - Consultar Pet Excluído",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"O pet excluído não deve ser encontrado\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://petstore.swagger.io/v2/pet/987654321",
+              "protocol": "https",
+              "host": [
+                "petstore",
+                "swagger",
+                "io"
+              ],
+              "path": [
+                "v2",
+                "pet",
+                "987654321"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CT07 - Cadastrar Dados Incompletos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"A API deve rejeitar os dados inválidos\", function () {",
+                  "    pm.expect([400, 405]).to.include(pm.response.code);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 987654323,\r\n    \"status\": \"available\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://petstore.swagger.io/v2/pet",
+              "protocol": "https",
+              "host": [
+                "petstore",
+                "swagger",
+                "io"
+              ],
+              "path": [
+                "v2",
+                "pet"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3068 @@
+{
+  "collection": {
+    "_": {
+      "postman_id": "a15cd1bc-a4b3-46db-88a3-de331426d35a",
+      "exporter_id": "57953962",
+      "collection_link": "https://go.postman.co/collection/57953962-a15cd1bc-a4b3-46db-88a3-de331426d35a?source=collection_link"
+    },
+    "item": [
+      {
+        "id": "a9bb4d8e-e75d-40f5-8939-dc722a68ecef",
+        "name": "CRUD PET",
+        "item": [
+          {
+            "id": "198202e5-3aa8-4526-8b5c-8d44a4cc0b84",
+            "name": "CT01 - Cadastrar Pet",
+            "request": {
+              "url": {
+                "protocol": "https",
+                "path": [
+                  "v2",
+                  "pet"
+                ],
+                "host": [
+                  "petstore",
+                  "swagger",
+                  "io"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "method": "POST",
+              "body": {
+                "mode": "raw",
+                "raw": "{\r\n    \"id\": 987654321,\r\n    \"category\": {\r\n        \"id\": 1,\r\n        \"name\": \"Cachorro\"\r\n    },\r\n    \"name\": \"Rex\",\r\n    \"photoUrls\": [\r\n        \"https://example.com/rex.jpg\"\r\n    ],\r\n    \"tags\": [\r\n        {\r\n            \"id\": 1,\r\n            \"name\": \"domestico\"\r\n        }\r\n    ],\r\n    \"status\": \"available\"\r\n}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "4d7beb20-5f5f-433c-9299-5d6f8ee44f4c",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"Status HTTP deve ser 200\", function () {",
+                    "    pm.response.to.have.status(200);",
+                    "});",
+                    "",
+                    "pm.test(\"O pet deve possuir um ID válido\", function () {",
+                    "    let resposta = pm.response.json();",
+                    "",
+                    "    pm.expect(resposta.id).to.eql(987654321);",
+                    "});",
+                    "",
+                    "pm.test(\"O nome do pet deve ser Rex\", function () {",
+                    "    let resposta = pm.response.json();",
+                    "",
+                    "    pm.expect(resposta.name).to.eql(\"Rex\");",
+                    "});",
+                    "",
+                    "pm.test(\"O status deve ser available\", function () {",
+                    "    let resposta = pm.response.json();",
+                    "",
+                    "    pm.expect(resposta.status).to.eql(\"available\");",
+                    "});"
+                  ],
+                  "_lastExecutionId": "510bd6fc-97ae-47bd-bf56-c21f045f94cc"
+                }
+              }
+            ]
+          },
+          {
+            "id": "8df22e25-4b48-4f80-a5ab-7dfe7bedac5e",
+            "name": "CT02 - Consultar Pet",
+            "request": {
+              "url": {
+                "protocol": "https",
+                "path": [
+                  "v2",
+                  "pet",
+                  "987654321"
+                ],
+                "host": [
+                  "petstore",
+                  "swagger",
+                  "io"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "c852d51d-82c4-44e1-98e8-7bfe88d2c4c7",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"Status HTTP deve ser 200\", function () {",
+                    "    pm.response.to.have.status(200);",
+                    "});",
+                    "",
+                    "pm.test(\"O ID retornado deve ser o solicitado\", function () {",
+                    "    let resposta = pm.response.json();",
+                    "",
+                    "    pm.expect(resposta.id).to.eql(987654321);",
+                    "});",
+                    "",
+                    "pm.test(\"O animal consultado deve ser Rex\", function () {",
+                    "    let resposta = pm.response.json();",
+                    "",
+                    "    pm.expect(resposta.name).to.eql(\"Rex\");",
+                    "});"
+                  ],
+                  "_lastExecutionId": "c6a8c11b-5a17-4c34-b944-297cc2f739c3"
+                }
+              }
+            ]
+          },
+          {
+            "id": "79a8d705-90c9-4674-bd01-e3bf22ae725c",
+            "name": "CT03 - Atualizar Pet",
+            "request": {
+              "url": {
+                "protocol": "https",
+                "path": [
+                  "v2",
+                  "pet"
+                ],
+                "host": [
+                  "petstore",
+                  "swagger",
+                  "io"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "method": "PUT",
+              "body": {
+                "mode": "raw",
+                "raw": "{\r\n    \"id\": 987654321,\r\n    \"category\": {\r\n        \"id\": 1,\r\n        \"name\": \"Cachorro\"\r\n    },\r\n    \"name\": \"Rex Atualizado\",\r\n    \"photoUrls\": [\r\n        \"https://example.com/rex-atualizado.jpg\"\r\n    ],\r\n    \"tags\": [\r\n        {\r\n            \"id\": 1,\r\n            \"name\": \"domestico\"\r\n        }\r\n    ],\r\n    \"status\": \"sold\"\r\n}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "f8315f43-2d58-48ec-a839-6b8e74862340",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"Status HTTP deve ser 200\", function () {",
+                    "    pm.response.to.have.status(200);",
+                    "});",
+                    "",
+                    "pm.test(\"O nome deve ter sido atualizado\", function () {",
+                    "    let resposta = pm.response.json();",
+                    "",
+                    "    pm.expect(resposta.name).to.eql(\"Rex Atualizado\");",
+                    "});",
+                    "",
+                    "pm.test(\"O status deve ser sold\", function () {",
+                    "    let resposta = pm.response.json();",
+                    "",
+                    "    pm.expect(resposta.status).to.eql(\"sold\");",
+                    "});"
+                  ],
+                  "_lastExecutionId": "7d31c0b2-fbe1-459b-afc3-71e21236e09c"
+                }
+              }
+            ]
+          },
+          {
+            "id": "55b692ff-bc2f-45ab-98fd-a974a2a2220a",
+            "name": "CT04 - Excluir Pet",
+            "request": {
+              "url": {
+                "protocol": "https",
+                "path": [
+                  "v2",
+                  "pet",
+                  "987654321"
+                ],
+                "host": [
+                  "petstore",
+                  "swagger",
+                  "io"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "method": "DELETE"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "51723ef1-6d9f-4e24-92b9-7e0d344b21db",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"Status HTTP deve ser 200\", function () {",
+                    "    pm.response.to.have.status(200);",
+                    "});",
+                    "",
+                    "pm.test(\"A resposta deve confirmar a operação\", function () {",
+                    "    let resposta = pm.response.json();",
+                    "",
+                    "    pm.expect(resposta.message).to.eql(\"987654321\");",
+                    "});"
+                  ],
+                  "_lastExecutionId": "fca92e11-62e1-4939-9cb6-ff182baf461d"
+                }
+              }
+            ]
+          },
+          {
+            "id": "f30129c8-a686-49a8-838a-7b1bd778a548",
+            "name": "CT08 - Cadastrar Múltiplos Pets",
+            "request": {
+              "url": {
+                "protocol": "https",
+                "path": [
+                  "v2",
+                  "pet"
+                ],
+                "host": [
+                  "petstore",
+                  "swagger",
+                  "io"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "method": "POST",
+              "body": {
+                "mode": "raw",
+                "raw": "{\r\n    \"id\": 987654322,\r\n    \"category\": {\r\n        \"id\": 2,\r\n        \"name\": \"Gato\"\r\n    },\r\n    \"name\": \"Mimi\",\r\n    \"photoUrls\": [\r\n        \"https://example.com/mimi.jpg\"\r\n    ],\r\n    \"tags\": [],\r\n    \"status\": \"available\"\r\n}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "e81d068d-7fe1-45a1-929f-4e62aa8a2927",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"O segundo pet deve ser cadastrado\", function () {",
+                    "    pm.response.to.have.status(200);",
+                    "});",
+                    "",
+                    "pm.test(\"O ID deve corresponder ao segundo animal\", function () {",
+                    "    let resposta = pm.response.json();",
+                    "",
+                    "    pm.expect(resposta.id).to.eql(987654322);",
+                    "});",
+                    "",
+                    "pm.test(\"O nome deve ser Mimi\", function () {",
+                    "    let resposta = pm.response.json();",
+                    "",
+                    "    pm.expect(resposta.name).to.eql(\"Mimi\");",
+                    "});"
+                  ],
+                  "_lastExecutionId": "4405e0f4-b765-40bd-ac8d-78bbb7f1272c"
+                }
+              }
+            ]
+          }
+        ],
+        "event": []
+      },
+      {
+        "id": "d6889f66-a65c-473d-96da-70a5d1e94d7b",
+        "name": "TESTES NEGATIVOS E LIMITES",
+        "item": [
+          {
+            "id": "a2f57b01-aa7a-4084-a819-3f07dc2bbb47",
+            "name": "CT05 - Consultar Pet Inexistente",
+            "request": {
+              "url": {
+                "protocol": "https",
+                "path": [
+                  "v2",
+                  "pet",
+                  "999999999999"
+                ],
+                "host": [
+                  "petstore",
+                  "swagger",
+                  "io"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "d7a5f36e-0b05-4f3a-9cff-7020b1530c68",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"Deve retornar erro 404\", function () {",
+                    "    pm.response.to.have.status(404);",
+                    "});"
+                  ],
+                  "_lastExecutionId": "96a745fd-f815-4a22-811d-e2ff4973da4c"
+                }
+              }
+            ]
+          },
+          {
+            "id": "72531955-b05b-4caa-ab24-02e0f1a1cc97",
+            "name": "CT06 - Consultar Pet Excluído",
+            "request": {
+              "url": {
+                "protocol": "https",
+                "path": [
+                  "v2",
+                  "pet",
+                  "987654321"
+                ],
+                "host": [
+                  "petstore",
+                  "swagger",
+                  "io"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "cb1eff0c-c2f9-4ddf-a9ce-5eee07d98992",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"O pet excluído não deve ser encontrado\", function () {",
+                    "    pm.response.to.have.status(404);",
+                    "});"
+                  ],
+                  "_lastExecutionId": "ce05f1be-5e92-460b-b0b7-765649ec53e2"
+                }
+              }
+            ]
+          },
+          {
+            "id": "03896ffc-a48f-4b74-94d0-b259c3744b6e",
+            "name": "CT07 - Cadastrar Dados Incompletos",
+            "request": {
+              "url": {
+                "protocol": "https",
+                "path": [
+                  "v2",
+                  "pet"
+                ],
+                "host": [
+                  "petstore",
+                  "swagger",
+                  "io"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "method": "POST",
+              "body": {
+                "mode": "raw",
+                "raw": "{\r\n    \"id\": 987654323,\r\n    \"status\": \"available\"\r\n}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "f3601cc9-cebd-4c5c-b6e9-acf2003ab705",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"A API deve rejeitar os dados inválidos\", function () {",
+                    "    pm.expect([400, 405]).to.include(pm.response.code);",
+                    "});"
+                  ],
+                  "_lastExecutionId": "5298d6b2-acff-4c38-a351-834eac605d5d"
+                }
+              }
+            ]
+          }
+        ],
+        "event": []
+      }
+    ],
+    "event": [],
+    "variable": [],
+    "info": {
+      "_postman_id": "a15cd1bc-a4b3-46db-88a3-de331426d35a",
+      "name": "TESTES PETSTORE",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    }
+  },
+  "environment": {
+    "id": "8bf201e6-f2f4-4c76-bac1-9f95e20ea5e2",
+    "values": []
+  },
+  "globals": {
+    "id": "e8e14e4f-db2e-428b-bdb5-43da5373bc72",
+    "values": []
+  },
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 8,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 8,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 8,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 8,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 8,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 18,
+        "pending": 0,
+        "failed": 1
+      },
+      "testScripts": {
+        "total": 8,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 0,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "responseAverage": 230.75,
+      "responseMin": 155,
+      "responseMax": 752,
+      "responseSd": 197.02268270430187,
+      "dnsAverage": 0,
+      "dnsMin": 0,
+      "dnsMax": 0,
+      "dnsSd": 0,
+      "firstByteAverage": 0,
+      "firstByteMin": 0,
+      "firstByteMax": 0,
+      "firstByteSd": 0,
+      "started": 1797530634610,
+      "completed": 1797530637104
+    },
+    "executions": [
+      {
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 8,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "7fcfcaff-9eaf-4800-b161-0a5a51f7bee3",
+          "httpRequestId": "0bfa43a3-adbc-4ece-beae-df35a010d057"
+        },
+        "item": {
+          "id": "198202e5-3aa8-4526-8b5c-8d44a4cc0b84",
+          "name": "CT01 - Cadastrar Pet",
+          "request": {
+            "url": {
+              "protocol": "https",
+              "path": [
+                "v2",
+                "pet"
+              ],
+              "host": [
+                "petstore",
+                "swagger",
+                "io"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 987654321,\r\n    \"category\": {\r\n        \"id\": 1,\r\n        \"name\": \"Cachorro\"\r\n    },\r\n    \"name\": \"Rex\",\r\n    \"photoUrls\": [\r\n        \"https://example.com/rex.jpg\"\r\n    ],\r\n    \"tags\": [\r\n        {\r\n            \"id\": 1,\r\n            \"name\": \"domestico\"\r\n        }\r\n    ],\r\n    \"status\": \"available\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "4d7beb20-5f5f-433c-9299-5d6f8ee44f4c",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP deve ser 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"O pet deve possuir um ID válido\", function () {",
+                  "    let resposta = pm.response.json();",
+                  "",
+                  "    pm.expect(resposta.id).to.eql(987654321);",
+                  "});",
+                  "",
+                  "pm.test(\"O nome do pet deve ser Rex\", function () {",
+                  "    let resposta = pm.response.json();",
+                  "",
+                  "    pm.expect(resposta.name).to.eql(\"Rex\");",
+                  "});",
+                  "",
+                  "pm.test(\"O status deve ser available\", function () {",
+                  "    let resposta = pm.response.json();",
+                  "",
+                  "    pm.expect(resposta.status).to.eql(\"available\");",
+                  "});"
+                ],
+                "_lastExecutionId": "510bd6fc-97ae-47bd-bf56-c21f045f94cc"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "https",
+            "path": [
+              "v2",
+              "pet"
+            ],
+            "host": [
+              "petstore",
+              "swagger",
+              "io"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "system": true
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "ec31db7d-4c87-454c-84f5-63ead738b2fa",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "petstore.swagger.io",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "313",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\r\n    \"id\": 987654321,\r\n    \"category\": {\r\n        \"id\": 1,\r\n        \"name\": \"Cachorro\"\r\n    },\r\n    \"name\": \"Rex\",\r\n    \"photoUrls\": [\r\n        \"https://example.com/rex.jpg\"\r\n    ],\r\n    \"tags\": [\r\n        {\r\n            \"id\": 1,\r\n            \"name\": \"domestico\"\r\n        }\r\n    ],\r\n    \"status\": \"available\"\r\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "5968c18c-7a2b-4986-8535-444360acd428",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 18:03:55 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Access-Control-Allow-Methods",
+              "value": "GET, POST, DELETE, PUT"
+            },
+            {
+              "key": "Access-Control-Allow-Headers",
+              "value": "Content-Type, api_key, Authorization"
+            },
+            {
+              "key": "Server",
+              "value": "Jetty(9.4.58.v20250814)"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              57,
+              56,
+              55,
+              54,
+              53,
+              52,
+              51,
+              50,
+              49,
+              44,
+              34,
+              99,
+              97,
+              116,
+              101,
+              103,
+              111,
+              114,
+              121,
+              34,
+              58,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              67,
+              97,
+              99,
+              104,
+              111,
+              114,
+              114,
+              111,
+              34,
+              125,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              82,
+              101,
+              120,
+              34,
+              44,
+              34,
+              112,
+              104,
+              111,
+              116,
+              111,
+              85,
+              114,
+              108,
+              115,
+              34,
+              58,
+              91,
+              34,
+              104,
+              116,
+              116,
+              112,
+              115,
+              58,
+              47,
+              47,
+              101,
+              120,
+              97,
+              109,
+              112,
+              108,
+              101,
+              46,
+              99,
+              111,
+              109,
+              47,
+              114,
+              101,
+              120,
+              46,
+              106,
+              112,
+              103,
+              34,
+              93,
+              44,
+              34,
+              116,
+              97,
+              103,
+              115,
+              34,
+              58,
+              91,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              100,
+              111,
+              109,
+              101,
+              115,
+              116,
+              105,
+              99,
+              111,
+              34,
+              125,
+              93,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              97,
+              118,
+              97,
+              105,
+              108,
+              97,
+              98,
+              108,
+              101,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 752,
+          "responseSize": 169
+        },
+        "id": "198202e5-3aa8-4526-8b5c-8d44a4cc0b84",
+        "assertions": [
+          {
+            "assertion": "Status HTTP deve ser 200",
+            "skipped": false
+          },
+          {
+            "assertion": "O pet deve possuir um ID válido",
+            "skipped": false
+          },
+          {
+            "assertion": "O nome do pet deve ser Rex",
+            "skipped": false
+          },
+          {
+            "assertion": "O status deve ser available",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "d691dd5a-5ee0-48cb-a32e-fb9c3d96dd5d",
+          "length": 8,
+          "cycles": 1,
+          "position": 1,
+          "iteration": 0,
+          "httpRequestId": "b93fe3ab-ea22-4940-bfd4-ddc8997e2dc3"
+        },
+        "item": {
+          "id": "8df22e25-4b48-4f80-a5ab-7dfe7bedac5e",
+          "name": "CT02 - Consultar Pet",
+          "request": {
+            "url": {
+              "protocol": "https",
+              "path": [
+                "v2",
+                "pet",
+                "987654321"
+              ],
+              "host": [
+                "petstore",
+                "swagger",
+                "io"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "c852d51d-82c4-44e1-98e8-7bfe88d2c4c7",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP deve ser 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"O ID retornado deve ser o solicitado\", function () {",
+                  "    let resposta = pm.response.json();",
+                  "",
+                  "    pm.expect(resposta.id).to.eql(987654321);",
+                  "});",
+                  "",
+                  "pm.test(\"O animal consultado deve ser Rex\", function () {",
+                  "    let resposta = pm.response.json();",
+                  "",
+                  "    pm.expect(resposta.name).to.eql(\"Rex\");",
+                  "});"
+                ],
+                "_lastExecutionId": "c6a8c11b-5a17-4c34-b944-297cc2f739c3"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "https",
+            "path": [
+              "v2",
+              "pet",
+              "987654321"
+            ],
+            "host": [
+              "petstore",
+              "swagger",
+              "io"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "5f8f6779-dce0-455d-bede-434f710c896c",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "petstore.swagger.io",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "459c8f50-baeb-44fb-827c-8af7833106f2",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 18:03:55 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Access-Control-Allow-Methods",
+              "value": "GET, POST, DELETE, PUT"
+            },
+            {
+              "key": "Access-Control-Allow-Headers",
+              "value": "Content-Type, api_key, Authorization"
+            },
+            {
+              "key": "Server",
+              "value": "Jetty(9.4.58.v20250814)"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              57,
+              56,
+              55,
+              54,
+              53,
+              52,
+              51,
+              50,
+              49,
+              44,
+              34,
+              99,
+              97,
+              116,
+              101,
+              103,
+              111,
+              114,
+              121,
+              34,
+              58,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              67,
+              97,
+              99,
+              104,
+              111,
+              114,
+              114,
+              111,
+              34,
+              125,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              82,
+              101,
+              120,
+              34,
+              44,
+              34,
+              112,
+              104,
+              111,
+              116,
+              111,
+              85,
+              114,
+              108,
+              115,
+              34,
+              58,
+              91,
+              34,
+              104,
+              116,
+              116,
+              112,
+              115,
+              58,
+              47,
+              47,
+              101,
+              120,
+              97,
+              109,
+              112,
+              108,
+              101,
+              46,
+              99,
+              111,
+              109,
+              47,
+              114,
+              101,
+              120,
+              46,
+              106,
+              112,
+              103,
+              34,
+              93,
+              44,
+              34,
+              116,
+              97,
+              103,
+              115,
+              34,
+              58,
+              91,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              100,
+              111,
+              109,
+              101,
+              115,
+              116,
+              105,
+              99,
+              111,
+              34,
+              125,
+              93,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              97,
+              118,
+              97,
+              105,
+              108,
+              97,
+              98,
+              108,
+              101,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 156,
+          "responseSize": 169
+        },
+        "id": "8df22e25-4b48-4f80-a5ab-7dfe7bedac5e",
+        "assertions": [
+          {
+            "assertion": "Status HTTP deve ser 200",
+            "skipped": false
+          },
+          {
+            "assertion": "O ID retornado deve ser o solicitado",
+            "skipped": false
+          },
+          {
+            "assertion": "O animal consultado deve ser Rex",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "f9da808b-f71b-4098-b72e-a88124ae09e2",
+          "length": 8,
+          "cycles": 1,
+          "position": 2,
+          "iteration": 0,
+          "httpRequestId": "76aeacc7-c981-4080-ae4a-ad1e24c632dc"
+        },
+        "item": {
+          "id": "79a8d705-90c9-4674-bd01-e3bf22ae725c",
+          "name": "CT03 - Atualizar Pet",
+          "request": {
+            "url": {
+              "protocol": "https",
+              "path": [
+                "v2",
+                "pet"
+              ],
+              "host": [
+                "petstore",
+                "swagger",
+                "io"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 987654321,\r\n    \"category\": {\r\n        \"id\": 1,\r\n        \"name\": \"Cachorro\"\r\n    },\r\n    \"name\": \"Rex Atualizado\",\r\n    \"photoUrls\": [\r\n        \"https://example.com/rex-atualizado.jpg\"\r\n    ],\r\n    \"tags\": [\r\n        {\r\n            \"id\": 1,\r\n            \"name\": \"domestico\"\r\n        }\r\n    ],\r\n    \"status\": \"sold\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "f8315f43-2d58-48ec-a839-6b8e74862340",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP deve ser 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"O nome deve ter sido atualizado\", function () {",
+                  "    let resposta = pm.response.json();",
+                  "",
+                  "    pm.expect(resposta.name).to.eql(\"Rex Atualizado\");",
+                  "});",
+                  "",
+                  "pm.test(\"O status deve ser sold\", function () {",
+                  "    let resposta = pm.response.json();",
+                  "",
+                  "    pm.expect(resposta.status).to.eql(\"sold\");",
+                  "});"
+                ],
+                "_lastExecutionId": "7d31c0b2-fbe1-459b-afc3-71e21236e09c"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "https",
+            "path": [
+              "v2",
+              "pet"
+            ],
+            "host": [
+              "petstore",
+              "swagger",
+              "io"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "system": true
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "ef92de40-83a4-4f39-8947-d9bb0c1fdab0",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "petstore.swagger.io",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "330",
+              "system": true
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\r\n    \"id\": 987654321,\r\n    \"category\": {\r\n        \"id\": 1,\r\n        \"name\": \"Cachorro\"\r\n    },\r\n    \"name\": \"Rex Atualizado\",\r\n    \"photoUrls\": [\r\n        \"https://example.com/rex-atualizado.jpg\"\r\n    ],\r\n    \"tags\": [\r\n        {\r\n            \"id\": 1,\r\n            \"name\": \"domestico\"\r\n        }\r\n    ],\r\n    \"status\": \"sold\"\r\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "27a832b9-03f0-423e-9cc0-ed171f190d8b",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 18:03:55 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Access-Control-Allow-Methods",
+              "value": "GET, POST, DELETE, PUT"
+            },
+            {
+              "key": "Access-Control-Allow-Headers",
+              "value": "Content-Type, api_key, Authorization"
+            },
+            {
+              "key": "Server",
+              "value": "Jetty(9.4.58.v20250814)"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              57,
+              56,
+              55,
+              54,
+              53,
+              52,
+              51,
+              50,
+              49,
+              44,
+              34,
+              99,
+              97,
+              116,
+              101,
+              103,
+              111,
+              114,
+              121,
+              34,
+              58,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              67,
+              97,
+              99,
+              104,
+              111,
+              114,
+              114,
+              111,
+              34,
+              125,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              82,
+              101,
+              120,
+              32,
+              65,
+              116,
+              117,
+              97,
+              108,
+              105,
+              122,
+              97,
+              100,
+              111,
+              34,
+              44,
+              34,
+              112,
+              104,
+              111,
+              116,
+              111,
+              85,
+              114,
+              108,
+              115,
+              34,
+              58,
+              91,
+              34,
+              104,
+              116,
+              116,
+              112,
+              115,
+              58,
+              47,
+              47,
+              101,
+              120,
+              97,
+              109,
+              112,
+              108,
+              101,
+              46,
+              99,
+              111,
+              109,
+              47,
+              114,
+              101,
+              120,
+              45,
+              97,
+              116,
+              117,
+              97,
+              108,
+              105,
+              122,
+              97,
+              100,
+              111,
+              46,
+              106,
+              112,
+              103,
+              34,
+              93,
+              44,
+              34,
+              116,
+              97,
+              103,
+              115,
+              34,
+              58,
+              91,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              100,
+              111,
+              109,
+              101,
+              115,
+              116,
+              105,
+              99,
+              111,
+              34,
+              125,
+              93,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              115,
+              111,
+              108,
+              100,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 156,
+          "responseSize": 186
+        },
+        "id": "79a8d705-90c9-4674-bd01-e3bf22ae725c",
+        "assertions": [
+          {
+            "assertion": "Status HTTP deve ser 200",
+            "skipped": false
+          },
+          {
+            "assertion": "O nome deve ter sido atualizado",
+            "skipped": false
+          },
+          {
+            "assertion": "O status deve ser sold",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "a6c373eb-84da-4de7-b6d7-69996e4c8c9f",
+          "length": 8,
+          "cycles": 1,
+          "position": 3,
+          "iteration": 0,
+          "httpRequestId": "aa535f67-1051-4bb3-9754-e9b872ca2dd2"
+        },
+        "item": {
+          "id": "55b692ff-bc2f-45ab-98fd-a974a2a2220a",
+          "name": "CT04 - Excluir Pet",
+          "request": {
+            "url": {
+              "protocol": "https",
+              "path": [
+                "v2",
+                "pet",
+                "987654321"
+              ],
+              "host": [
+                "petstore",
+                "swagger",
+                "io"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "DELETE"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "51723ef1-6d9f-4e24-92b9-7e0d344b21db",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP deve ser 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"A resposta deve confirmar a operação\", function () {",
+                  "    let resposta = pm.response.json();",
+                  "",
+                  "    pm.expect(resposta.message).to.eql(\"987654321\");",
+                  "});"
+                ],
+                "_lastExecutionId": "fca92e11-62e1-4939-9cb6-ff182baf461d"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "https",
+            "path": [
+              "v2",
+              "pet",
+              "987654321"
+            ],
+            "host": [
+              "petstore",
+              "swagger",
+              "io"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "97fa3ea0-7f4a-4bc1-b9d9-33a45c59c6ac",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "petstore.swagger.io",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "DELETE"
+        },
+        "response": {
+          "id": "3c3cd530-5352-4fdf-bea5-94433f72ce9d",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 18:03:56 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Access-Control-Allow-Methods",
+              "value": "GET, POST, DELETE, PUT"
+            },
+            {
+              "key": "Access-Control-Allow-Headers",
+              "value": "Content-Type, api_key, Authorization"
+            },
+            {
+              "key": "Server",
+              "value": "Jetty(9.4.58.v20250814)"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              99,
+              111,
+              100,
+              101,
+              34,
+              58,
+              50,
+              48,
+              48,
+              44,
+              34,
+              116,
+              121,
+              112,
+              101,
+              34,
+              58,
+              34,
+              117,
+              110,
+              107,
+              110,
+              111,
+              119,
+              110,
+              34,
+              44,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              57,
+              56,
+              55,
+              54,
+              53,
+              52,
+              51,
+              50,
+              49,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 161,
+          "responseSize": 51
+        },
+        "id": "55b692ff-bc2f-45ab-98fd-a974a2a2220a",
+        "assertions": [
+          {
+            "assertion": "Status HTTP deve ser 200",
+            "skipped": false
+          },
+          {
+            "assertion": "A resposta deve confirmar a operação",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "21ec1e7f-665a-4e62-9da9-71132e7de58b",
+          "length": 8,
+          "cycles": 1,
+          "position": 4,
+          "iteration": 0,
+          "httpRequestId": "44284c70-1d37-4ba2-b841-e6b3a7fcd365"
+        },
+        "item": {
+          "id": "f30129c8-a686-49a8-838a-7b1bd778a548",
+          "name": "CT08 - Cadastrar Múltiplos Pets",
+          "request": {
+            "url": {
+              "protocol": "https",
+              "path": [
+                "v2",
+                "pet"
+              ],
+              "host": [
+                "petstore",
+                "swagger",
+                "io"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 987654322,\r\n    \"category\": {\r\n        \"id\": 2,\r\n        \"name\": \"Gato\"\r\n    },\r\n    \"name\": \"Mimi\",\r\n    \"photoUrls\": [\r\n        \"https://example.com/mimi.jpg\"\r\n    ],\r\n    \"tags\": [],\r\n    \"status\": \"available\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "e81d068d-7fe1-45a1-929f-4e62aa8a2927",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"O segundo pet deve ser cadastrado\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"O ID deve corresponder ao segundo animal\", function () {",
+                  "    let resposta = pm.response.json();",
+                  "",
+                  "    pm.expect(resposta.id).to.eql(987654322);",
+                  "});",
+                  "",
+                  "pm.test(\"O nome deve ser Mimi\", function () {",
+                  "    let resposta = pm.response.json();",
+                  "",
+                  "    pm.expect(resposta.name).to.eql(\"Mimi\");",
+                  "});"
+                ],
+                "_lastExecutionId": "4405e0f4-b765-40bd-ac8d-78bbb7f1272c"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "https",
+            "path": [
+              "v2",
+              "pet"
+            ],
+            "host": [
+              "petstore",
+              "swagger",
+              "io"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "system": true
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "3cb708ac-44a9-4a77-b49d-5f8b7da2f592",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "petstore.swagger.io",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "228",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\r\n    \"id\": 987654322,\r\n    \"category\": {\r\n        \"id\": 2,\r\n        \"name\": \"Gato\"\r\n    },\r\n    \"name\": \"Mimi\",\r\n    \"photoUrls\": [\r\n        \"https://example.com/mimi.jpg\"\r\n    ],\r\n    \"tags\": [],\r\n    \"status\": \"available\"\r\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "7da56d31-de04-4bc2-959b-57c95aa29e5e",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 18:03:56 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Access-Control-Allow-Methods",
+              "value": "GET, POST, DELETE, PUT"
+            },
+            {
+              "key": "Access-Control-Allow-Headers",
+              "value": "Content-Type, api_key, Authorization"
+            },
+            {
+              "key": "Server",
+              "value": "Jetty(9.4.58.v20250814)"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              57,
+              56,
+              55,
+              54,
+              53,
+              52,
+              51,
+              50,
+              50,
+              44,
+              34,
+              99,
+              97,
+              116,
+              101,
+              103,
+              111,
+              114,
+              121,
+              34,
+              58,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              50,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              71,
+              97,
+              116,
+              111,
+              34,
+              125,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              77,
+              105,
+              109,
+              105,
+              34,
+              44,
+              34,
+              112,
+              104,
+              111,
+              116,
+              111,
+              85,
+              114,
+              108,
+              115,
+              34,
+              58,
+              91,
+              34,
+              104,
+              116,
+              116,
+              112,
+              115,
+              58,
+              47,
+              47,
+              101,
+              120,
+              97,
+              109,
+              112,
+              108,
+              101,
+              46,
+              99,
+              111,
+              109,
+              47,
+              109,
+              105,
+              109,
+              105,
+              46,
+              106,
+              112,
+              103,
+              34,
+              93,
+              44,
+              34,
+              116,
+              97,
+              103,
+              115,
+              34,
+              58,
+              91,
+              93,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              97,
+              118,
+              97,
+              105,
+              108,
+              97,
+              98,
+              108,
+              101,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 156,
+          "responseSize": 140
+        },
+        "id": "f30129c8-a686-49a8-838a-7b1bd778a548",
+        "assertions": [
+          {
+            "assertion": "O segundo pet deve ser cadastrado",
+            "skipped": false
+          },
+          {
+            "assertion": "O ID deve corresponder ao segundo animal",
+            "skipped": false
+          },
+          {
+            "assertion": "O nome deve ser Mimi",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "d1901657-e55e-48e2-ae01-f452deea05ee",
+          "length": 8,
+          "cycles": 1,
+          "position": 5,
+          "iteration": 0,
+          "httpRequestId": "a665784d-d914-4a5c-a223-6ee7b03b7d70"
+        },
+        "item": {
+          "id": "a2f57b01-aa7a-4084-a819-3f07dc2bbb47",
+          "name": "CT05 - Consultar Pet Inexistente",
+          "request": {
+            "url": {
+              "protocol": "https",
+              "path": [
+                "v2",
+                "pet",
+                "999999999999"
+              ],
+              "host": [
+                "petstore",
+                "swagger",
+                "io"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "d7a5f36e-0b05-4f3a-9cff-7020b1530c68",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Deve retornar erro 404\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ],
+                "_lastExecutionId": "96a745fd-f815-4a22-811d-e2ff4973da4c"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "https",
+            "path": [
+              "v2",
+              "pet",
+              "999999999999"
+            ],
+            "host": [
+              "petstore",
+              "swagger",
+              "io"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "4d5e15de-0d2a-49d1-a063-b9e889a536b1",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "petstore.swagger.io",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "9e4f9482-d69e-4fb0-ad1c-cf794c1bc9a4",
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 18:03:56 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Access-Control-Allow-Methods",
+              "value": "GET, POST, DELETE, PUT"
+            },
+            {
+              "key": "Access-Control-Allow-Headers",
+              "value": "Content-Type, api_key, Authorization"
+            },
+            {
+              "key": "Server",
+              "value": "Jetty(9.4.58.v20250814)"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              99,
+              111,
+              100,
+              101,
+              34,
+              58,
+              49,
+              44,
+              34,
+              116,
+              121,
+              112,
+              101,
+              34,
+              58,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              44,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              80,
+              101,
+              116,
+              32,
+              110,
+              111,
+              116,
+              32,
+              102,
+              111,
+              117,
+              110,
+              100,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 155,
+          "responseSize": 51
+        },
+        "id": "a2f57b01-aa7a-4084-a819-3f07dc2bbb47",
+        "assertions": [
+          {
+            "assertion": "Deve retornar erro 404",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "a185be46-b08a-4d5b-a2f7-922b96c77acd",
+          "length": 8,
+          "cycles": 1,
+          "position": 6,
+          "iteration": 0,
+          "httpRequestId": "f33d0e9b-d4c8-4c56-81f4-35a0b7b1ae3a"
+        },
+        "item": {
+          "id": "72531955-b05b-4caa-ab24-02e0f1a1cc97",
+          "name": "CT06 - Consultar Pet Excluído",
+          "request": {
+            "url": {
+              "protocol": "https",
+              "path": [
+                "v2",
+                "pet",
+                "987654321"
+              ],
+              "host": [
+                "petstore",
+                "swagger",
+                "io"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "cb1eff0c-c2f9-4ddf-a9ce-5eee07d98992",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"O pet excluído não deve ser encontrado\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ],
+                "_lastExecutionId": "ce05f1be-5e92-460b-b0b7-765649ec53e2"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "https",
+            "path": [
+              "v2",
+              "pet",
+              "987654321"
+            ],
+            "host": [
+              "petstore",
+              "swagger",
+              "io"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "2ae37d98-a55e-434e-bdfc-0af339a3ba01",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "petstore.swagger.io",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "ea86c8b9-85b0-4599-a960-252f15a54504",
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 18:03:56 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Access-Control-Allow-Methods",
+              "value": "GET, POST, DELETE, PUT"
+            },
+            {
+              "key": "Access-Control-Allow-Headers",
+              "value": "Content-Type, api_key, Authorization"
+            },
+            {
+              "key": "Server",
+              "value": "Jetty(9.4.58.v20250814)"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              99,
+              111,
+              100,
+              101,
+              34,
+              58,
+              49,
+              44,
+              34,
+              116,
+              121,
+              112,
+              101,
+              34,
+              58,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              44,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              80,
+              101,
+              116,
+              32,
+              110,
+              111,
+              116,
+              32,
+              102,
+              111,
+              117,
+              110,
+              100,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 155,
+          "responseSize": 51
+        },
+        "id": "72531955-b05b-4caa-ab24-02e0f1a1cc97",
+        "assertions": [
+          {
+            "assertion": "O pet excluído não deve ser encontrado",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "9758469e-6716-4961-8648-a678a30b5fe0",
+          "length": 8,
+          "cycles": 1,
+          "position": 7,
+          "iteration": 0,
+          "httpRequestId": "9ac39539-2283-4ee4-b9e4-371c91c7894a"
+        },
+        "item": {
+          "id": "03896ffc-a48f-4b74-94d0-b259c3744b6e",
+          "name": "CT07 - Cadastrar Dados Incompletos",
+          "request": {
+            "url": {
+              "protocol": "https",
+              "path": [
+                "v2",
+                "pet"
+              ],
+              "host": [
+                "petstore",
+                "swagger",
+                "io"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 987654323,\r\n    \"status\": \"available\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "f3601cc9-cebd-4c5c-b6e9-acf2003ab705",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"A API deve rejeitar os dados inválidos\", function () {",
+                  "    pm.expect([400, 405]).to.include(pm.response.code);",
+                  "});"
+                ],
+                "_lastExecutionId": "5298d6b2-acff-4c38-a351-834eac605d5d"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "https",
+            "path": [
+              "v2",
+              "pet"
+            ],
+            "host": [
+              "petstore",
+              "swagger",
+              "io"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "system": true
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "5ba3afa2-3942-4370-9092-bc83981b2887",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "petstore.swagger.io",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "53",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\r\n    \"id\": 987654323,\r\n    \"status\": \"available\"\r\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "f0826d7c-0d49-4cb1-a872-51b291bd41ca",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 18:03:57 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Access-Control-Allow-Methods",
+              "value": "GET, POST, DELETE, PUT"
+            },
+            {
+              "key": "Access-Control-Allow-Headers",
+              "value": "Content-Type, api_key, Authorization"
+            },
+            {
+              "key": "Server",
+              "value": "Jetty(9.4.58.v20250814)"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              57,
+              56,
+              55,
+              54,
+              53,
+              52,
+              51,
+              50,
+              51,
+              44,
+              34,
+              112,
+              104,
+              111,
+              116,
+              111,
+              85,
+              114,
+              108,
+              115,
+              34,
+              58,
+              91,
+              93,
+              44,
+              34,
+              116,
+              97,
+              103,
+              115,
+              34,
+              58,
+              91,
+              93,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              97,
+              118,
+              97,
+              105,
+              108,
+              97,
+              98,
+              108,
+              101,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 155,
+          "responseSize": 62
+        },
+        "id": "03896ffc-a48f-4b74-94d0-b259c3744b6e",
+        "assertions": [
+          {
+            "assertion": "A API deve rejeitar os dados inválidos",
+            "skipped": false,
+            "error": {
+              "name": "AssertionError",
+              "index": 0,
+              "test": "A API deve rejeitar os dados inválidos",
+              "message": "expected [ 400, 405 ] to include 200",
+              "stack": "AssertionError: expected [ 400, 405 ] to include 200\n   at Object.eval sandbox-script.js:1:8)"
+            }
+          }
+        ]
+      }
+    ],
+    "transfers": {
+      "responseTotal": 879
+    },
+    "failures": [
+      {
+        "error": {
+          "name": "AssertionError",
+          "index": 0,
+          "test": "A API deve rejeitar os dados inválidos",
+          "message": "expected [ 400, 405 ] to include 200",
+          "stack": "AssertionError: expected [ 400, 405 ] to include 200\n   at Object.eval sandbox-script.js:1:8)",
+          "checksum": "5779436ef9a70657417aa678c79adcf9",
+          "id": "d060c439-453b-4aa5-9ba2-fe09d65e6ab9",
+          "timestamp": 1797530637079,
+          "stacktrace": [
+            {
+              "fileName": "sandbox-script.js",
+              "lineNumber": 1,
+              "functionName": "Object.eval",
+              "typeName": "Object",
+              "methodName": "eval",
+              "columnNumber": 8,
+              "native": false
+            }
+          ]
+        },
+        "at": "assertion:0 in test-script",
+        "source": {
+          "id": "03896ffc-a48f-4b74-94d0-b259c3744b6e",
+          "name": "CT07 - Cadastrar Dados Incompletos",
+          "request": {
+            "url": {
+              "protocol": "https",
+              "path": [
+                "v2",
+                "pet"
+              ],
+              "host": [
+                "petstore",
+                "swagger",
+                "io"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 987654323,\r\n    \"status\": \"available\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "f3601cc9-cebd-4c5c-b6e9-acf2003ab705",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"A API deve rejeitar os dados inválidos\", function () {",
+                  "    pm.expect([400, 405]).to.include(pm.response.code);",
+                  "});"
+                ],
+                "_lastExecutionId": "5298d6b2-acff-4c38-a351-834eac605d5d"
+              }
+            }
+          ]
+        },
+        "parent": {
+          "id": "d6889f66-a65c-473d-96da-70a5d1e94d7b",
+          "name": "TESTES NEGATIVOS E LIMITES",
+          "item": [
+            {
+              "id": "a2f57b01-aa7a-4084-a819-3f07dc2bbb47",
+              "name": "CT05 - Consultar Pet Inexistente",
+              "request": {
+                "url": {
+                  "protocol": "https",
+                  "path": [
+                    "v2",
+                    "pet",
+                    "999999999999"
+                  ],
+                  "host": [
+                    "petstore",
+                    "swagger",
+                    "io"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "d7a5f36e-0b05-4f3a-9cff-7020b1530c68",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Deve retornar erro 404\", function () {",
+                      "    pm.response.to.have.status(404);",
+                      "});"
+                    ],
+                    "_lastExecutionId": "96a745fd-f815-4a22-811d-e2ff4973da4c"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "72531955-b05b-4caa-ab24-02e0f1a1cc97",
+              "name": "CT06 - Consultar Pet Excluído",
+              "request": {
+                "url": {
+                  "protocol": "https",
+                  "path": [
+                    "v2",
+                    "pet",
+                    "987654321"
+                  ],
+                  "host": [
+                    "petstore",
+                    "swagger",
+                    "io"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "cb1eff0c-c2f9-4ddf-a9ce-5eee07d98992",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"O pet excluído não deve ser encontrado\", function () {",
+                      "    pm.response.to.have.status(404);",
+                      "});"
+                    ],
+                    "_lastExecutionId": "ce05f1be-5e92-460b-b0b7-765649ec53e2"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "03896ffc-a48f-4b74-94d0-b259c3744b6e",
+              "name": "CT07 - Cadastrar Dados Incompletos",
+              "request": {
+                "url": {
+                  "protocol": "https",
+                  "path": [
+                    "v2",
+                    "pet"
+                  ],
+                  "host": [
+                    "petstore",
+                    "swagger",
+                    "io"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"id\": 987654323,\r\n    \"status\": \"available\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "f3601cc9-cebd-4c5c-b6e9-acf2003ab705",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"A API deve rejeitar os dados inválidos\", function () {",
+                      "    pm.expect([400, 405]).to.include(pm.response.code);",
+                      "});"
+                    ],
+                    "_lastExecutionId": "5298d6b2-acff-4c38-a351-834eac605d5d"
+                  }
+                }
+              ]
+            }
+          ],
+          "event": []
+        },
+        "cursor": {
+          "ref": "9758469e-6716-4961-8648-a678a30b5fe0",
+          "length": 8,
+          "cycles": 1,
+          "position": 7,
+          "iteration": 0,
+          "httpRequestId": "9ac39539-2283-4ee4-b9e4-371c91c7894a",
+          "scriptId": "f3601cc9-cebd-4c5c-b6e9-acf2003ab705",
+          "execution": "5298d6b2-acff-4c38-a351-834eac605d5d"
+        }
+      }
+    ],
+    "error": null
+  }
+}

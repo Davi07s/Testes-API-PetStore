@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="TESTES PETSTORE" tests="8" time="1.846">
+  <testsuite name="CRUD PET / CT01 - Cadastrar Pet" id="198202e5-3aa8-4526-8b5c-8d44a4cc0b84" timestamp="2026-12-17T18:03:54.610Z" tests="4" failures="0" errors="0" time="0.752">
+    <testcase name="Status HTTP deve ser 200" time="0.752" classname="CrudPetCt01CadastrarPet"/>
+    <testcase name="O pet deve possuir um ID válido" time="0.752" classname="CrudPetCt01CadastrarPet"/>
+    <testcase name="O nome do pet deve ser Rex" time="0.752" classname="CrudPetCt01CadastrarPet"/>
+    <testcase name="O status deve ser available" time="0.752" classname="CrudPetCt01CadastrarPet"/>
+  </testsuite>
+  <testsuite name="CRUD PET / CT02 - Consultar Pet" id="8df22e25-4b48-4f80-a5ab-7dfe7bedac5e" timestamp="2026-12-17T18:03:54.610Z" tests="3" failures="0" errors="0" time="0.156">
+    <testcase name="Status HTTP deve ser 200" time="0.156" classname="CrudPetCt02ConsultarPet"/>
+    <testcase name="O ID retornado deve ser o solicitado" time="0.156" classname="CrudPetCt02ConsultarPet"/>
+    <testcase name="O animal consultado deve ser Rex" time="0.156" classname="CrudPetCt02ConsultarPet"/>
+  </testsuite>
+  <testsuite name="CRUD PET / CT03 - Atualizar Pet" id="79a8d705-90c9-4674-bd01-e3bf22ae725c" timestamp="2026-12-17T18:03:54.610Z" tests="3" failures="0" errors="0" time="0.156">
+    <testcase name="Status HTTP deve ser 200" time="0.156" classname="CrudPetCt03AtualizarPet"/>
+    <testcase name="O nome deve ter sido atualizado" time="0.156" classname="CrudPetCt03AtualizarPet"/>
+    <testcase name="O status deve ser sold" time="0.156" classname="CrudPetCt03AtualizarPet"/>
+  </testsuite>
+  <testsuite name="CRUD PET / CT04 - Excluir Pet" id="55b692ff-bc2f-45ab-98fd-a974a2a2220a" timestamp="2026-12-17T18:03:54.610Z" tests="2" failures="0" errors="0" time="0.161">
+    <testcase name="Status HTTP deve ser 200" time="0.161" classname="CrudPetCt04ExcluirPet"/>
+    <testcase name="A resposta deve confirmar a operação" time="0.161" classname="CrudPetCt04ExcluirPet"/>
+  </testsuite>
+  <testsuite name="CRUD PET / CT08 - Cadastrar Múltiplos Pets" id="f30129c8-a686-49a8-838a-7b1bd778a548" timestamp="2026-12-17T18:03:54.610Z" tests="3" failures="0" errors="0" time="0.156">
+    <testcase name="O segundo pet deve ser cadastrado" time="0.156" classname="CrudPetCt08CadastrarMultiplosPets"/>
+    <testcase name="O ID deve corresponder ao segundo animal" time="0.156" classname="CrudPetCt08CadastrarMultiplosPets"/>
+    <testcase name="O nome deve ser Mimi" time="0.156" classname="CrudPetCt08CadastrarMultiplosPets"/>
+  </testsuite>
+  <testsuite name="TESTES NEGATIVOS E LIMITES / CT05 - Consultar Pet Inexistente" id="a2f57b01-aa7a-4084-a819-3f07dc2bbb47" timestamp="2026-12-17T18:03:54.610Z" tests="1" failures="0" errors="0" time="0.155">
+    <testcase name="Deve retornar erro 404" time="0.155" classname="TestesNegativosELimitesCt05ConsultarPetInexistente"/>
+  </testsuite>
+  <testsuite name="TESTES NEGATIVOS E LIMITES / CT06 - Consultar Pet Excluído" id="72531955-b05b-4caa-ab24-02e0f1a1cc97" timestamp="2026-12-17T18:03:54.610Z" tests="1" failures="0" errors="0" time="0.155">
+    <testcase name="O pet excluído não deve ser encontrado" time="0.155" classname="TestesNegativosELimitesCt06ConsultarPetExcluido"/>
+  </testsuite>
+  <testsuite name="TESTES NEGATIVOS E LIMITES / CT07 - Cadastrar Dados Incompletos" id="03896ffc-a48f-4b74-94d0-b259c3744b6e" timestamp="2026-12-17T18:03:54.610Z" tests="1" failures="1" errors="0" time="0.155">
+    <testcase name="A API deve rejeitar os dados inválidos" time="0.155" classname="TestesNegativosELimitesCt07CadastrarDadosIncompletos">
+      <failure type="AssertionFailure" message="expected [ 400, 405 ] to include 200">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: a15cd1bc-a4b3-46db-88a3-de331426d35a.]]>
+        <![CDATA[Collection name: TESTES PETSTORE.]]>
+        <![CDATA[Request name: TESTES NEGATIVOS E LIMITES / CT07 - Cadastrar Dados Incompletos.]]>
+        <![CDATA[Test description: A API deve rejeitar os dados inválidos.]]>
+        <![CDATA[Error message: expected [ 400, 405 ] to include 200.]]>
+        <![CDATA[Stacktrace: AssertionError: expected [ 400, 405 ] to include 200
+   at Object.eval sandbox-script.js:1:8).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+</testsuites>
